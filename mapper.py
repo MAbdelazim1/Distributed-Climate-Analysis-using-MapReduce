@@ -1,22 +1,28 @@
 #!/usr/bin/env python3
 import sys
+import csv
 
-for line in sys.stdin:
-    line = line.strip()
+reader = csv.reader(sys.stdin)
 
-    if not line:
+for row in reader:
+    if not row:
         continue
 
-    parts = line.split(",")
-
-    if parts[0].replace('"', '') == "STATION":
+    if row[0] == "STATION":
         continue
 
-    station = parts[0].replace('"', '')
-    date = parts[1].replace('"', '')
-    temp = parts[6].replace('"', '')
+    if len(row) <= 6:
+        continue
+
+    station = row[0].strip()
+    date = row[1].strip()
+    temp = row[6].strip()
 
     if temp == "" or temp == "9999.9":
+        continue
+
+    temp_check = temp.replace(".", "", 1).replace("-", "", 1)
+    if not temp_check.isdigit():
         continue
 
     year = date[:4]
